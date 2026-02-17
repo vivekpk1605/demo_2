@@ -8,13 +8,338 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       CSS-ONLY ENTRY GATE — no JavaScript
+       Checkbox starts UNCHECKED → gate is visible
+       Clicking "Get Started" or "Skip" label → checks it → gate hides
+    ═══════════════════════════════════════════════════════ */
+
+    #gate-toggle { display: none; }
+
+    /* Freeze scroll behind the gate */
+    #gate-toggle:not(:checked) ~ * {
+      overflow: hidden;
+      max-height: 100vh;
+    }
+
+    /* ── Full-screen overlay ────────────────────────────── */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 1rem 2.5rem;
+      background: rgba(6,5,10,0.75);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Background mesh on overlay */
+    .gate-overlay::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 20%, rgba(201,168,76,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 70% at 85% 85%, rgba(44,196,180,0.09) 0%, transparent 55%);
+    }
+
+    /* Hide when checked */
+    #gate-toggle:checked ~ .gate-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ── Card ───────────────────────────────────────────── */
+    .gate-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(145deg, #1c1b27 0%, #12111a 60%, #262535 100%);
+      border: 1px solid rgba(201,168,76,0.22);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.85),
+        inset 0 1px 0 rgba(201,168,76,0.14);
+      animation: slideUp 0.65s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gold top bar */
+    .gate-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg,
+        transparent 0%, #7a5e24 15%, #e8c97a 50%, #7a5e24 85%, transparent 100%);
+    }
+
+    /* Inner glow */
+    .gate-card::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%,
+        rgba(201,168,76,0.09) 0%, transparent 65%);
+    }
+
+    /* ── Logo ───────────────────────────────────────────── */
+    .gate-logo {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 2rem 2rem 0;
+      animation: fadeUp 0.7s 0.15s ease-out both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .gate-logo .g-dot {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #e8c97a, #7a5e24);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1rem;
+      color: #0b0a0f;
+      box-shadow: 0 0 18px rgba(201,168,76,0.45);
+    }
+    .gate-logo .g-brand {
+      font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem;
+      background: linear-gradient(90deg, #e8c97a, #f5ede0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── Badge ──────────────────────────────────────────── */
+    .gate-badge {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin: 1.1rem 2rem 0;
+      padding: 0.36rem 0.9rem;
+      background: rgba(201,168,76,0.10);
+      border: 1px solid rgba(201,168,76,0.25); border-radius: 50px;
+      font-family: 'Space Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.17em; text-transform: uppercase;
+      color: #e8c97a;
+      animation: fadeUp 0.7s 0.22s ease-out both;
+    }
+    .gate-badge::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #c9a84c; box-shadow: 0 0 7px #c9a84c;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+    /* ── Title & sub ────────────────────────────────────── */
+    .gate-title {
+      position: relative; z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
+      margin: 0.75rem 2rem 0;
+      animation: fadeUp 0.7s 0.28s ease-out both;
+    }
+    .gate-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, #e8c97a 0%, #c9a84c 50%, #e8614a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .gate-sub {
+      position: relative; z-index: 1;
+      font-size: 0.83rem; color: rgba(245,237,224,0.48); line-height: 1.65;
+      margin: 0.55rem 2rem 0;
+      animation: fadeUp 0.7s 0.33s ease-out both;
+    }
+
+    /* ── Offer pill ─────────────────────────────────────── */
+    .gate-offer {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 0.6rem;
+      margin: 1rem 2rem 0;
+      padding: 0.6rem 1.1rem;
+      background: linear-gradient(135deg, rgba(44,196,180,0.10) 0%, rgba(44,196,180,0.03) 100%);
+      border: 1px solid rgba(44,196,180,0.22); border-radius: 11px;
+      animation: fadeUp 0.7s 0.36s ease-out both;
+    }
+    .gate-offer .g-now { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#2cc4b4; }
+    .gate-offer .g-was { font-size:0.78rem; color:rgba(245,237,224,0.36); text-decoration:line-through; }
+    .gate-offer .g-off {
+      font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.1em;
+      text-transform:uppercase; color:#2cc4b4;
+      background:rgba(44,196,180,0.12); border-radius:6px; padding:0.18rem 0.5rem;
+    }
+
+    /* ── Form ───────────────────────────────────────────── */
+    .gate-form {
+      position: relative; z-index: 1;
+      padding: 1.1rem 2rem 0;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      animation: fadeUp 0.7s 0.40s ease-out both;
+    }
+    .gf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .gf-grp { display: flex; flex-direction: column; gap: 0.36rem; }
+    .gf-grp label {
+      font-family: 'Space Mono', monospace; font-size: 0.59rem;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: rgba(201,168,76,0.68);
+    }
+    .gf-grp input,
+    .gf-grp select {
+      width: 100%; padding: 0.7rem 0.9rem;
+      background: rgba(255,255,255,0.034);
+      border: 1px solid rgba(201,168,76,0.18); border-radius: 10px;
+      color: #f5ede0; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      outline: none; transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+    }
+    .gf-grp input::placeholder { color: rgba(245,237,224,0.20); }
+    .gf-grp input:focus,
+    .gf-grp select:focus {
+      border-color: rgba(201,168,76,0.55);
+      background: rgba(201,168,76,0.05);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.09);
+    }
+    .gf-grp select option { background: #1c1b27; }
+
+    /* ── Get Started button (label) ─────────────────────── */
+    .gate-btn {
+      position: relative; z-index: 1;
+      display: block;
+      margin: 1rem 2rem 0;
+      padding: 0.92rem;
+      background: linear-gradient(135deg, #e8c97a 0%, #c9a84c 60%, #7a5e24 100%);
+      color: #0b0a0f;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: 1rem;
+      text-align: center; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 4px 28px rgba(201,168,76,0.40);
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: fadeUp 0.7s 0.46s ease-out both;
+      user-select: none;
+    }
+    .gate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 38px rgba(201,168,76,0.60);
+    }
+
+    /* ── Skip link (label) ──────────────────────────────── */
+    .gate-skip {
+      position: relative; z-index: 1;
+      display: block;
+      text-align: center;
+      padding: 0.8rem 2rem 1.6rem;
+      font-size: 0.75rem; color: rgba(245,237,224,0.24);
+      cursor: pointer; transition: color 0.2s;
+      animation: fadeUp 0.7s 0.52s ease-out both;
+      user-select: none;
+    }
+    .gate-skip:hover { color: rgba(245,237,224,0.48); }
+    .gate-skip span { border-bottom: 1px dashed currentColor; }
+
+    /* ── Mobile ─────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .gate-logo, .gate-badge, .gate-title,
+      .gate-sub, .gate-offer, .gate-btn { margin-left:1.25rem; margin-right:1.25rem; }
+      .gate-logo  { padding: 1.75rem 1.25rem 0; }
+      .gate-form  { padding: 1rem 1.25rem 0; }
+      .gate-btn   { margin: 0.9rem 1.25rem 0; }
+      .gate-skip  { padding: 0.7rem 1.25rem 1.4rem; }
+      .gf-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
+
 <body>
 
+  <!-- ═══════════════════════════════════════════════════════
+       STEP 1 — Gate checkbox (must be FIRST in <body>)
+  ═══════════════════════════════════════════════════════ -->
+  <input type="checkbox" id="gate-toggle" />
+
+  <!-- ═══════════════════════════════════════════════════════
+       STEP 2 — Gate overlay (must come right after checkbox)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="gate-overlay">
+    <div class="gate-card">
+
+      <!-- Logo -->
+      <div class="gate-logo">
+        <div class="g-dot">D</div>
+        <span class="g-brand">Dream Properties</span>
+      </div>
+
+      <!-- Badge -->
+      <div class="gate-badge">Weekend Workshop · Limited Seats</div>
+
+      <!-- Title -->
+      <h2 class="gate-title">
+        Build Wealth Through<br><em>Smart Real Estate</em>
+      </h2>
+      <p class="gate-sub">
+        Enter your details to register for Mohamed Rabeek's live workshop
+        and unlock free property insights.
+      </p>
+
+      <!-- Offer -->
+      <div class="gate-offer">
+        <span class="g-now">₹99</span>
+        <span class="g-was">₹999</span>
+        <span class="g-off">90% Off · Today</span>
+      </div>
+
+      <!-- Form -->
+      <div class="gate-form">
+        <div class="gf-row">
+          <div class="gf-grp">
+            <label for="g-name">Full Name</label>
+            <input type="text" id="g-name" name="name" placeholder="Your name" autocomplete="name" />
+          </div>
+          <div class="gf-grp">
+            <label for="g-phone">Phone</label>
+            <input type="tel" id="g-phone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="gf-grp">
+          <label for="g-email">Email Address</label>
+          <input type="email" id="g-email" name="email" placeholder="you@email.com" autocomplete="email" />
+        </div>
+        <div class="gf-grp">
+          <label for="g-interest">Property Interest</label>
+          <select id="g-interest" name="interest">
+            <option value="">Select your interest</option>
+            <option value="residential">Residential Property</option>
+            <option value="commercial">Commercial Space</option>
+            <option value="plots">Plots / Land</option>
+            <option value="investment">Investment Consulting</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Get Started — label checks the checkbox → hides gate -->
+      <label for="gate-toggle" class="gate-btn">
+        Get Started →
+      </label>
+
+      <!-- Skip -->
+      <label for="gate-toggle" class="gate-skip">
+        <span>Skip — just browse the website</span>
+      </label>
+
+    </div>
+  </div>
+  <!-- ═══ END GATE ═════════════════════════════════════════ -->
+
+
   <!-- ════════════════════════════════════════════════════════
-       CSS-ONLY MOBILE NAV  (checkbox toggle — zero JS)
-       The <input> must live BEFORE .nav and .mobile-nav
-       so the sibling selectors work.
+       CSS-ONLY MOBILE NAV
   ════════════════════════════════════════════════════════ -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 
@@ -52,7 +377,6 @@
 
     <a href="#workshop" class="nav-cta">Join Workshop</a>
 
-    <!-- Hamburger — clicking this label toggles #nav-toggle -->
     <label for="nav-toggle" class="hamburger-label">
       <span></span>
       <span></span>
