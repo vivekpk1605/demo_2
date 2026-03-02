@@ -11,14 +11,11 @@
 
   <style>
     /* ═══════════════════════════════════════════════════════
-       CSS-ONLY ENTRY GATE — no JavaScript
-       Checkbox starts UNCHECKED → gate is visible
-       Clicking "Get Started" or "Skip" label → checks it → gate hides
+       CSS-ONLY ENTRY GATE — light themed
     ═══════════════════════════════════════════════════════ */
 
     #gate-toggle { display: none; }
 
-    /* Freeze scroll behind the gate */
     #gate-toggle:not(:checked) ~ * {
       overflow: hidden;
       max-height: 100vh;
@@ -33,23 +30,21 @@
       align-items: flex-end;
       justify-content: center;
       padding: 0 1rem 2.5rem;
-      background: rgba(6,5,10,0.75);
+      background: rgba(15,23,42,0.45);
       backdrop-filter: blur(10px);
       transition: opacity 0.5s ease, visibility 0.5s ease;
       opacity: 1;
       visibility: visible;
     }
 
-    /* Background mesh on overlay */
     .gate-overlay::before {
       content: '';
       position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 55% at 15% 20%, rgba(201,168,76,0.13) 0%, transparent 55%),
-        radial-gradient(ellipse 55% 70% at 85% 85%, rgba(44,196,180,0.09) 0%, transparent 55%);
+        radial-gradient(ellipse 70% 55% at 15% 20%, rgba(59,130,246,0.1) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 70% at 85% 85%, rgba(14,165,233,0.07) 0%, transparent 55%);
     }
 
-    /* Hide when checked */
     #gate-toggle:checked ~ .gate-overlay {
       opacity: 0;
       visibility: hidden;
@@ -62,13 +57,13 @@
       z-index: 1;
       width: 100%;
       max-width: 480px;
-      background: linear-gradient(145deg, #1c1b27 0%, #12111a 60%, #262535 100%);
-      border: 1px solid rgba(201,168,76,0.22);
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%);
+      border: 1px solid rgba(37,99,235,0.15);
       border-radius: 24px;
       overflow: hidden;
       box-shadow:
-        0 40px 100px rgba(0,0,0,0.85),
-        inset 0 1px 0 rgba(201,168,76,0.14);
+        0 40px 100px rgba(15,23,42,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.9);
       animation: slideUp 0.65s cubic-bezier(0.22,1,0.36,1) both;
     }
 
@@ -77,12 +72,12 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* Gold top bar */
+    /* Blue top bar */
     .gate-card::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg,
-        transparent 0%, #7a5e24 15%, #e8c97a 50%, #7a5e24 85%, transparent 100%);
+        transparent 0%, #1d4ed8 15%, #3b82f6 50%, #1d4ed8 85%, transparent 100%);
     }
 
     /* Inner glow */
@@ -90,7 +85,7 @@
       content: '';
       position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background: radial-gradient(ellipse 80% 40% at 50% 0%,
-        rgba(201,168,76,0.09) 0%, transparent 65%);
+        rgba(59,130,246,0.06) 0%, transparent 65%);
     }
 
     /* ── Logo ───────────────────────────────────────────── */
@@ -106,15 +101,15 @@
     }
     .gate-logo .g-dot {
       width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #e8c97a, #7a5e24);
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       display: flex; align-items: center; justify-content: center;
       font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1rem;
-      color: #0b0a0f;
-      box-shadow: 0 0 18px rgba(201,168,76,0.45);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(37,99,235,0.25);
     }
     .gate-logo .g-brand {
       font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem;
-      background: linear-gradient(90deg, #e8c97a, #f5ede0);
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
@@ -124,17 +119,17 @@
       display: inline-flex; align-items: center; gap: 0.45rem;
       margin: 1.1rem 2rem 0;
       padding: 0.36rem 0.9rem;
-      background: rgba(201,168,76,0.10);
-      border: 1px solid rgba(201,168,76,0.25); border-radius: 50px;
+      background: rgba(37,99,235,0.07);
+      border: 1px solid rgba(37,99,235,0.2); border-radius: 50px;
       font-family: 'Space Mono', monospace; font-size: 0.6rem;
       letter-spacing: 0.17em; text-transform: uppercase;
-      color: #e8c97a;
+      color: #2563eb;
       animation: fadeUp 0.7s 0.22s ease-out both;
     }
     .gate-badge::before {
       content: '';
       width: 6px; height: 6px; border-radius: 50%;
-      background: #c9a84c; box-shadow: 0 0 7px #c9a84c;
+      background: #2563eb; box-shadow: 0 0 7px rgba(37,99,235,0.5);
       animation: pulse 2s infinite;
     }
     @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
@@ -145,17 +140,18 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.4rem, 4vw, 1.8rem);
       font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
+      color: #0f172a;
       margin: 0.75rem 2rem 0;
       animation: fadeUp 0.7s 0.28s ease-out both;
     }
     .gate-title em {
       font-style: italic;
-      background: linear-gradient(135deg, #e8c97a 0%, #c9a84c 50%, #e8614a 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #0ea5e9 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .gate-sub {
       position: relative; z-index: 1;
-      font-size: 0.83rem; color: rgba(245,237,224,0.48); line-height: 1.65;
+      font-size: 0.83rem; color: rgba(15,23,42,0.5); line-height: 1.65;
       margin: 0.55rem 2rem 0;
       animation: fadeUp 0.7s 0.33s ease-out both;
     }
@@ -166,16 +162,16 @@
       display: flex; align-items: center; gap: 0.6rem;
       margin: 1rem 2rem 0;
       padding: 0.6rem 1.1rem;
-      background: linear-gradient(135deg, rgba(44,196,180,0.10) 0%, rgba(44,196,180,0.03) 100%);
-      border: 1px solid rgba(44,196,180,0.22); border-radius: 11px;
+      background: linear-gradient(135deg, rgba(14,165,233,0.08) 0%, rgba(14,165,233,0.02) 100%);
+      border: 1px solid rgba(14,165,233,0.2); border-radius: 11px;
       animation: fadeUp 0.7s 0.36s ease-out both;
     }
-    .gate-offer .g-now { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#2cc4b4; }
-    .gate-offer .g-was { font-size:0.78rem; color:rgba(245,237,224,0.36); text-decoration:line-through; }
+    .gate-offer .g-now { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#0ea5e9; }
+    .gate-offer .g-was { font-size:0.78rem; color:rgba(15,23,42,0.35); text-decoration:line-through; }
     .gate-offer .g-off {
       font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.1em;
-      text-transform:uppercase; color:#2cc4b4;
-      background:rgba(44,196,180,0.12); border-radius:6px; padding:0.18rem 0.5rem;
+      text-transform:uppercase; color:#0ea5e9;
+      background:rgba(14,165,233,0.1); border-radius:6px; padding:0.18rem 0.5rem;
     }
 
     /* ── Form ───────────────────────────────────────────── */
@@ -190,58 +186,58 @@
     .gf-grp label {
       font-family: 'Space Mono', monospace; font-size: 0.59rem;
       letter-spacing: 0.13em; text-transform: uppercase;
-      color: rgba(201,168,76,0.68);
+      color: rgba(37,99,235,0.7);
     }
     .gf-grp input,
     .gf-grp select {
       width: 100%; padding: 0.7rem 0.9rem;
-      background: rgba(255,255,255,0.034);
-      border: 1px solid rgba(201,168,76,0.18); border-radius: 10px;
-      color: #f5ede0; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      background: #ffffff;
+      border: 1px solid rgba(37,99,235,0.18); border-radius: 10px;
+      color: #0f172a; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
       outline: none; transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
     }
-    .gf-grp input::placeholder { color: rgba(245,237,224,0.20); }
+    .gf-grp input::placeholder { color: rgba(15,23,42,0.25); }
     .gf-grp input:focus,
     .gf-grp select:focus {
-      border-color: rgba(201,168,76,0.55);
-      background: rgba(201,168,76,0.05);
-      box-shadow: 0 0 0 3px rgba(201,168,76,0.09);
+      border-color: rgba(37,99,235,0.45);
+      background: rgba(37,99,235,0.02);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.07);
     }
-    .gf-grp select option { background: #1c1b27; }
+    .gf-grp select option { background: #ffffff; color: #0f172a; }
 
-    /* ── Get Started button (label) ─────────────────────── */
+    /* ── Get Started button ─────────────────────────────── */
     .gate-btn {
       position: relative; z-index: 1;
       display: block;
       margin: 1rem 2rem 0;
       padding: 0.92rem;
-      background: linear-gradient(135deg, #e8c97a 0%, #c9a84c 60%, #7a5e24 100%);
-      color: #0b0a0f;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 60%, #1d4ed8 100%);
+      color: #fff;
       font-family: 'Playfair Display', serif;
       font-weight: 900; font-size: 1rem;
       text-align: center; border-radius: 50px; cursor: pointer;
-      box-shadow: 0 4px 28px rgba(201,168,76,0.40);
+      box-shadow: 0 4px 28px rgba(37,99,235,0.28);
       transition: transform 0.25s, box-shadow 0.25s;
       animation: fadeUp 0.7s 0.46s ease-out both;
       user-select: none;
     }
     .gate-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 38px rgba(201,168,76,0.60);
+      box-shadow: 0 8px 38px rgba(37,99,235,0.45);
     }
 
-    /* ── Skip link (label) ──────────────────────────────── */
+    /* ── Skip link ──────────────────────────────────────── */
     .gate-skip {
       position: relative; z-index: 1;
       display: block;
       text-align: center;
       padding: 0.8rem 2rem 1.6rem;
-      font-size: 0.75rem; color: rgba(245,237,224,0.24);
+      font-size: 0.75rem; color: rgba(15,23,42,0.3);
       cursor: pointer; transition: color 0.2s;
       animation: fadeUp 0.7s 0.52s ease-out both;
       user-select: none;
     }
-    .gate-skip:hover { color: rgba(245,237,224,0.48); }
+    .gate-skip:hover { color: rgba(15,23,42,0.55); }
     .gate-skip span { border-bottom: 1px dashed currentColor; }
 
     /* ── Mobile ─────────────────────────────────────────── */
@@ -259,27 +255,19 @@
 
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════
-       STEP 1 — Gate checkbox (must be FIRST in <body>)
-  ═══════════════════════════════════════════════════════ -->
   <input type="checkbox" id="gate-toggle" />
 
-  <!-- ═══════════════════════════════════════════════════════
-       STEP 2 — Gate overlay (must come right after checkbox)
-  ═══════════════════════════════════════════════════════ -->
+  <!-- ═══ GATE OVERLAY ══════════════════════════════════════════ -->
   <div class="gate-overlay">
     <div class="gate-card">
 
-      <!-- Logo -->
       <div class="gate-logo">
         <div class="g-dot">D</div>
         <span class="g-brand">Dream Properties</span>
       </div>
 
-      <!-- Badge -->
       <div class="gate-badge">Weekend Workshop · Limited Seats</div>
 
-      <!-- Title -->
       <h2 class="gate-title">
         Build Wealth Through<br><em>Smart Real Estate</em>
       </h2>
@@ -288,14 +276,12 @@
         and unlock free property insights.
       </p>
 
-      <!-- Offer -->
       <div class="gate-offer">
         <span class="g-now">₹99</span>
         <span class="g-was">₹999</span>
         <span class="g-off">90% Off · Today</span>
       </div>
 
-      <!-- Form -->
       <div class="gate-form">
         <div class="gf-row">
           <div class="gf-grp">
@@ -323,31 +309,26 @@
         </div>
       </div>
 
-      <!-- Get Started — label checks the checkbox → hides gate -->
       <label for="gate-toggle" class="gate-btn">
         Get Started →
       </label>
 
-      <!-- Skip -->
       <label for="gate-toggle" class="gate-skip">
         <span>Skip — just browse the website</span>
       </label>
 
     </div>
   </div>
-  <!-- ═══ END GATE ═════════════════════════════════════════ -->
+  <!-- ═══ END GATE ═════════════════════════════════════════════ -->
 
 
-  <!-- ════════════════════════════════════════════════════════
-       CSS-ONLY MOBILE NAV
-  ════════════════════════════════════════════════════════ -->
+  <!-- ═══ MOBILE NAV ════════════════════════════════════════════ -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 
-  <!-- Mobile Nav Overlay -->
   <div class="mobile-nav">
     <label for="nav-toggle" style="
       position:absolute; top:1.5rem; right:1.5rem;
-      font-size:1.5rem; color:rgba(245,237,224,0.45);
+      font-size:1.5rem; color:rgba(15,23,42,0.4);
       cursor:pointer; line-height:1; padding:0.25rem;">✕</label>
     <label for="nav-toggle"><a href="#about">About</a></label>
     <label for="nav-toggle"><a href="#why">Why Us</a></label>
@@ -358,7 +339,7 @@
     <label for="nav-toggle"><a href="#contact">Contact</a></label>
   </div>
 
-  <!-- ═══ NAV ═════════════════════════════════════════════════ -->
+  <!-- ═══ NAV ══════════════════════════════════════════════════ -->
   <nav class="nav">
     <div class="nav-logo">
       <div class="dot">D</div>
@@ -384,7 +365,7 @@
     </label>
   </nav>
 
-  <!-- ═══ HERO ═════════════════════════════════════════════════ -->
+  <!-- ═══ HERO ══════════════════════════════════════════════════ -->
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-grid"></div>
@@ -435,7 +416,7 @@
     </div>
   </section>
 
-  <!-- ═══ WORKSHOP STRIP ═══════════════════════════════════════ -->
+  <!-- ═══ WORKSHOP STRIP ════════════════════════════════════════ -->
   <div class="ws-strip" id="workshop">
     <div class="ws-strip-inner">
       <div class="ws-left">
@@ -454,7 +435,7 @@
     </div>
   </div>
 
-  <!-- ═══ ABOUT / MENTOR ═══════════════════════════════════════ -->
+  <!-- ═══ ABOUT / MENTOR ════════════════════════════════════════ -->
   <section class="section about-section" id="about">
     <div class="section-inner">
       <div class="about-grid">
@@ -490,7 +471,7 @@
     </div>
   </section>
 
-  <!-- ═══ WHY CHOOSE US ════════════════════════════════════════ -->
+  <!-- ═══ WHY CHOOSE US ═════════════════════════════════════════ -->
   <section class="section why-section" id="why">
     <div class="section-inner">
       <div class="why-header">
@@ -537,7 +518,7 @@
     </div>
   </section>
 
-  <!-- ═══ 6 SECRETS ════════════════════════════════════════════ -->
+  <!-- ═══ 6 SECRETS ══════════════════════════════════════════════ -->
   <section class="section secrets-section" id="secrets">
     <div class="section-inner">
       <div style="text-align:center; max-width:600px; margin:0 auto;">
@@ -588,7 +569,7 @@
     </div>
   </section>
 
-  <!-- ═══ SERVICES ═════════════════════════════════════════════ -->
+  <!-- ═══ SERVICES ══════════════════════════════════════════════ -->
   <section class="section services-section" id="services">
     <div class="section-inner">
       <div style="display:flex; align-items:flex-end; justify-content:space-between;
@@ -636,7 +617,7 @@
     </div>
   </section>
 
-  <!-- ═══ TESTIMONIAL VIDEO ════════════════════════════════════ -->
+  <!-- ═══ TESTIMONIAL VIDEO ══════════════════════════════════════ -->
   <section class="section testi-section" id="reviews">
     <div class="section-inner">
       <div class="testi-inner">
@@ -657,7 +638,7 @@
     </div>
   </section>
 
-  <!-- ═══ YOUTUBE ══════════════════════════════════════════════ -->
+  <!-- ═══ YOUTUBE ════════════════════════════════════════════════ -->
   <section class="section yt-section" id="youtube">
     <div class="section-inner">
       <div class="yt-header">
@@ -708,7 +689,7 @@
     </div>
   </section>
 
-  <!-- ═══ CONTACT ══════════════════════════════════════════════ -->
+  <!-- ═══ CONTACT ════════════════════════════════════════════════ -->
   <section class="section contact-section" id="contact">
     <div class="section-inner">
       <div class="contact-grid">
@@ -790,7 +771,7 @@
     </div>
   </section>
 
-  <!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-top">
@@ -838,6 +819,5 @@
       </div>
     </div>
   </footer>
-
 </body>
 </html>
